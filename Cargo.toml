@@ -1,0 +1,19 @@
+[workspace]
+members = [ "dbus-interfaces" ]
+
+[package]
+name = "zbus-bt"
+version = "0.1.0"
+edition = "2024"
+
+[workspace.dependencies]
+zbus = { version = "5", features = [ "async-io", "tokio" ] }
+
+[dependencies]
+zbus = { workspace = true }
+dbus-interfaces = { path = "./dbus-interfaces" }
+tokio = { version = "1", features = [ "macros" ] }
+serde = "1"
+futures = "0"
+scopeguard = "1"
+libc = "0"
